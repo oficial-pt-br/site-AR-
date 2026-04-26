@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Serviços · Antônio Randerson</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      :root {
+        --bg: #0a0a0c;
+        --accent: #00e5ff;
+        --accent2: #7c6dfa;
+        --text: #e8e8f0;
+        --muted: #7a7a90;
+        --border: rgba(255, 255, 255, 0.07);
+        --card: rgba(255, 255, 255, 0.03);
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: "DM Mono", monospace;
+        font-weight: 300;
+        line-height: 1.7;
+        overflow-x: hidden;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+        pointer-events: none;
+        z-index: 0;
+        opacity: 0.4;
+      }
+
+      body::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(0, 229, 255, 0.03) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(0, 229, 255, 0.03) 1px, transparent 1px);
+        background-size: 60px 60px;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .orb {
+        position: fixed;
+        border-radius: 50%;
+        filter: blur(120px);
+        pointer-events: none;
+        z-index: 0;
+        opacity: 0.08;
+      }
+      .orb-1 {
+        width: 600px;
+        height: 600px;
+        background: var(--accent);
+        top: -200px;
+        right: -200px;
+      }
+      .orb-2 {
+        width: 400px;
+        height: 400px;
+        background: var(--accent2);
+        bottom: 0;
+        left: -150px;
+      }
+
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1.25rem 3rem;
+        background: rgba(10, 10, 12, 0.85);
+        backdrop-filter: blur(20px);
+        border-bottom: 1px solid var(--border);
+      }
+      .nav-logo {
+        font-family: "Syne", sans-serif;
+        font-weight: 800;
+        font-size: 1.1rem;
+        color: var(--accent);
+        text-decoration: none;
+        letter-spacing: -0.02em;
+      }
+      .nav-links {
+        display: flex;
+        gap: 2rem;
+        list-style: none;
+      }
+      .nav-links a {
+        color: var(--muted);
+        text-decoration: none;
+        font-size: 0.75rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        transition: color 0.2s;
+      }
+      .nav-links a:hover {
+        color: var(--accent);
+      }
+
+      .page-wrap {
+        position: relative;
+        z-index: 1;
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 8rem 3rem 6rem;
+      }
+
+      .label {
+        font-size: 0.7rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .label::after {
+        content: "";
+        display: block;
+        flex: 1;
+        height: 1px;
+        background: var(--border);
+        max-width: 60px;
+      }
+
+      h2 {
+        font-family: "Syne", sans-serif;
+        font-weight: 700;
+        font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+        margin-bottom: 2.5rem;
+      }
+
+      /* SERVIÇOS */
+      .services-section {
+        margin-bottom: 5rem;
+        padding-bottom: 5rem;
+        border-bottom: 1px solid var(--border);
+      }
+      .services-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 1.25rem;
+      }
+      .svc-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        padding: 1.75rem;
+        transition: all 0.3s;
+        display: flex;
+        flex-direction: column;
+      }
+      .svc-card:hover {
+        border-color: rgba(0, 229, 255, 0.25);
+        transform: translateY(-3px);
+      }
+      .svc-num {
+        font-family: "Syne", sans-serif;
+        font-size: 0.65rem;
+        color: var(--muted);
+        margin-bottom: 0.75rem;
+        letter-spacing: 0.12em;
+      }
+      .svc-icon {
+        font-size: 1.4rem;
+        margin-bottom: 0.75rem;
+      }
+      .svc-title {
+        font-family: "Syne", sans-serif;
+        font-weight: 700;
+        font-size: 1rem;
+        color: var(--text);
+        margin-bottom: 0.75rem;
+      }
+      .svc-desc {
+        font-size: 0.8rem;
+        color: var(--muted);
+        line-height: 1.7;
+        margin-bottom: 1.25rem;
+        flex: 1;
+      }
+      .svc-feats {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        margin-bottom: 1.5rem;
+      }
+      .svc-feat {
+        font-size: 0.72rem;
+        color: var(--muted);
+        padding-left: 1rem;
+        position: relative;
+      }
+      .svc-feat::before {
+        content: "—";
+        position: absolute;
+        left: 0;
+        color: var(--accent);
+      }
+      .svc-cta {
+        font-size: 0.72rem;
+        color: var(--accent);
+        text-decoration: none;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        margin-top: auto;
+        transition: opacity 0.2s;
+      }
+      .svc-cta:hover {
+        opacity: 0.7;
+      }
+
+      /* CONTATO */
+      .contact-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 5rem;
+        align-items: start;
+      }
+      .contact-note {
+        font-size: 0.82rem;
+        color: var(--muted);
+        line-height: 1.9;
+        margin-top: 1rem;
+      }
+      .contact-links {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        margin-top: 2.5rem;
+      }
+      .contact-link {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 1rem 1.25rem;
+        border: 1px solid var(--border);
+        color: var(--muted);
+        text-decoration: none;
+        font-size: 0.82rem;
+        background: var(--card);
+        transition: all 0.2s;
+      }
+      .contact-link:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+        transform: translateX(6px);
+      }
+      .ci {
+        font-size: 1rem;
+        width: 20px;
+        text-align: center;
+        flex-shrink: 0;
+      }
+
+      footer {
+        position: relative;
+        z-index: 1;
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 2rem 3rem;
+        border-top: 1px solid var(--border);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.72rem;
+        color: var(--muted);
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(20px);
+        transition:
+          opacity 0.6s ease,
+          transform 0.6s ease;
+      }
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      @media (max-width: 768px) {
+        nav {
+          padding: 1rem 1.5rem;
+        }
+        .nav-links {
+          gap: 1.2rem;
+        }
+        .page-wrap {
+          padding: 6rem 1.5rem 4rem;
+        }
+        .contact-grid {
+          grid-template-columns: 1fr;
+          gap: 2rem;
+        }
+        footer {
+          flex-direction: column;
+          gap: 0.5rem;
+          text-align: center;
+          padding: 1.5rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <nav>
+      <a href="index.html" class="nav-logo">AR/</a>
+      <ul class="nav-links">
+        <li><a href="index.html#sobre">Sobre</a></li>
+        <li><a href="index.html#formacao">Formação</a></li>
+        <li><a href="#servicos">Serviços</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+
+    <div class="page-wrap">
+      <!-- SERVIÇOS -->
+      <section id="servicos">
+        <div class="services-section reveal">
+          <div class="label">O que eu faço</div>
+          <h2>Serviços autônomos</h2>
+          <div class="services-grid">
+            <div class="svc-card">
+              <div class="svc-num">01</div>
+              <div class="svc-icon">🏢</div>
+              <div class="svc-title">Site para Empresa</div>
+              <div class="svc-desc">
+                Sites institucionais modernos e responsivos para empresas que
+                querem marcar presença online com credibilidade.
+              </div>
+              <div class="svc-feats">
+                <div class="svc-feat">Layout responsivo (mobile e desktop)</div>
+                <div class="svc-feat">Página sobre, serviços e contato</div>
+                <div class="svc-feat">Formulário de contato funcional</div>
+                <div class="svc-feat">Otimização básica para Google (SEO)</div>
+              </div>
+              <a
+                href="https://wa.me/5512981932486?text=Olá%20Antônio!%20Tenho%20interesse%20em%20um%20site%20para%20empresa."
+                target="_blank"
+                class="svc-cta"
+                >Solicitar orçamento →</a
+              >
+            </div>
+            <div class="svc-card">
+              <div class="svc-num">02</div>
+              <div class="svc-icon">👤</div>
+              <div class="svc-title">Site Portfólio</div>
+              <div class="svc-desc">
+                Portfólios personalizados para profissionais e freelancers que
+                querem se destacar de forma impactante.
+              </div>
+              <div class="svc-feats">
+                <div class="svc-feat">Design único e personalizado</div>
+                <div class="svc-feat">Galeria de projetos e trabalhos</div>
+                <div class="svc-feat">Seção de habilidades e trajetória</div>
+                <div class="svc-feat">Integração com redes sociais</div>
+              </div>
+              <a
+                href="https://wa.me/5512981932486?text=Olá%20Antônio!%20Tenho%20interesse%20em%20um%20site%20portfólio."
+                target="_blank"
+                class="svc-cta"
+                >Solicitar orçamento →</a
+              >
+            </div>
+            <div class="svc-card">
+              <div class="svc-num">03</div>
+              <div class="svc-icon">🛒</div>
+              <div class="svc-title">E-commerce</div>
+              <div class="svc-desc">
+                Lojas virtuais completas — catálogo de produtos, carrinho de
+                compras e integração com formas de pagamento.
+              </div>
+              <div class="svc-feats">
+                <div class="svc-feat">Catálogo de produtos com filtros</div>
+                <div class="svc-feat">Carrinho e fluxo de compra</div>
+                <div class="svc-feat">Painel administrativo para gestão</div>
+                <div class="svc-feat">Banco de dados de pedidos e clientes</div>
+              </div>
+              <a
+                href="https://wa.me/5512981932486?text=Olá%20Antônio!%20Tenho%20interesse%20em%20um%20e-commerce."
+                target="_blank"
+                class="svc-cta"
+                >Solicitar orçamento →</a
+              >
+            </div>
+            <div class="svc-card">
+              <div class="svc-num">04</div>
+              <div class="svc-icon">⚙️</div>
+              <div class="svc-title">Aplicações Web</div>
+              <div class="svc-desc">
+                Sistemas web sob medida para automatizar processos e resolver
+                problemas específicos do seu negócio.
+              </div>
+              <div class="svc-feats">
+                <div class="svc-feat">Sistemas de cadastro e controle</div>
+                <div class="svc-feat">
+                  Autenticação de usuários (login/perfis)
+                </div>
+                <div class="svc-feat">Painel de gestão personalizado</div>
+                <div class="svc-feat">Desenvolvimento em PHP + MySQL</div>
+              </div>
+              <a
+                href="https://wa.me/5512981932486?text=Olá%20Antônio!%20Tenho%20interesse%20em%20uma%20aplicação%20web."
+                target="_blank"
+                class="svc-cta"
+                >Solicitar orçamento →</a
+              >
+            </div>
+            <div class="svc-card">
+              <div class="svc-num">05</div>
+              <div class="svc-icon">🗄️</div>
+              <div class="svc-title">Soluções com Dados</div>
+              <div class="svc-desc">
+                Modelagem, criação e manutenção de banco de dados para organizar
+                informações de forma eficiente e segura.
+              </div>
+              <div class="svc-feats">
+                <div class="svc-feat">
+                  Modelagem e criação de banco de dados
+                </div>
+                <div class="svc-feat">Consultas e relatórios em SQL</div>
+                <div class="svc-feat">Otimização de performance</div>
+                <div class="svc-feat">Integração com sistemas existentes</div>
+              </div>
+              <a
+                href="https://wa.me/5512981932486?text=Olá%20Antônio!%20Tenho%20interesse%20em%20uma%20solução%20com%20banco%20de%20dados."
+                target="_blank"
+                class="svc-cta"
+                >Solicitar orçamento →</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTATO -->
+      <section id="contato">
+        <div class="reveal">
+          <div class="label">Contato</div>
+          <h2>Vamos conversar?</h2>
+          <div class="contact-grid">
+            <p class="contact-note">
+              Estou disponível para oportunidades CLT na área de desenvolvimento
+              ou suporte de TI em São José dos Campos. Se tiver um projeto ou
+              vaga, me manda uma mensagem — respondo rápido.
+            </p>
+            <div class="contact-links">
+              <a href="mailto:tonirenson12p@gmail.com" class="contact-link"
+                ><span class="ci">✉</span> tonirenson12p@gmail.com</a
+              >
+              <a
+                href="https://wa.me/5512981932486"
+                target="_blank"
+                class="contact-link"
+                ><span class="ci">💬</span> (12) 98193-2486 · WhatsApp</a
+              >
+              <a href="#" class="contact-link"
+                ><span class="ci">📍</span> Jd São Leopoldo · São José dos
+                Campos, SP</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer>
+      <p>© 2025 Antônio Randerson Carvalho Santos</p>
+      <p>Desenvolvido com HTML · CSS · JS</p>
+    </footer>
+
+    <script>
+      const reveals = document.querySelectorAll(".reveal");
+      const obs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e, i) => {
+            if (e.isIntersecting)
+              setTimeout(() => e.target.classList.add("visible"), i * 80);
+          });
+        },
+        { threshold: 0.08 },
+      );
+      reveals.forEach((el) => obs.observe(el));
+    </script>
+  </body>
+</html>
